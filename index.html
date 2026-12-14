@@ -3,107 +3,115 @@
 <head>
 <meta charset="utf-8">
 <title>ShortsMaker AI</title>
-<meta name="claude:search" content="ShortsMaker AI adalah alat web mode gelap untuk mengubah video YouTube menjadi tiga klip Shorts vertikal 9:16. Pengguna memasukkan link, topik, dan durasi, lalu mendapat pratinjau klip, perintah FFmpeg 1080x1920, dan paket SEO siap upload (judul, deskripsi, hashtag, tag). Mirip alat pemotong klip AI seperti OpusClip.">
+<meta name="claude:search" content="ShortsMaker AI adalah alat web mode gelap untuk mengubah video YouTube menjadi tiga klip vertikal 9:16 lengkap dengan paket SEO dan pratinjau.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#0d0d14;--card:#171723;--card2:#1e1e2e;--line:#2a2a3d;--tx:#f1f1f7;--mut:#8a8aa3;--pri:#8b5cf6;--pri2:#a78bfa;--ok:#22c55e;--r:16px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*:before,*:after{box-sizing:inherit}
+:root{--bg:#0d0d14;--card:#171723;--card2:#1e1e2e;--line:#2a2a3d;--tx:#f1f1f7;--mut:#8a8aa3;--pri:#8b5cf6;--pri2:#a78bfa;--ok:#22c55e;--err:#f87171;--r:16px}
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
 .wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:28px}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:grid;place-items:center;font-size:18px}
-h1{font-size:28px;margin:0 0 6px}h2{font-size:24px;margin:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;margin-bottom:20px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--pri),#ec4899);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
+h1{font-size:28px;margin:0 0 8px}
+h2{font-size:24px;margin:0}
 .sub{color:var(--mut);margin:0 0 24px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-label{display:block;font-size:13px;color:var(--mut);margin:16px 0 6px}label:first-child{margin-top:0}
-input[type=text]{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:13px 14px;font-size:15px;outline:none}
-input[type=text]:focus{border-color:var(--pri)}
+label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text]{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px 14px;font-size:15px}
+input[type=text]:focus{outline:none;border-color:var(--pri)}
 .dur{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.dur button{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px;font-size:15px;cursor:pointer}
-.dur button.on{border-color:var(--pri);background:rgba(139,92,246,.18);color:var(--pri2);font-weight:600}
-.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:600;cursor:pointer;width:100%;margin-top:22px}
-.btn:hover{background:#7c3aed}
+.dur button{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px;font-size:14px;font-weight:600;cursor:pointer}
+.dur button.on{border-color:var(--pri);background:rgba(139,92,246,.18);color:var(--pri2);font-weight:800}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:14px 18px;font-size:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover:not(:disabled){background:#7c3aed}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.sec{background:var(--card2);border:1px solid var(--line);color:var(--tx);margin-top:0}
-.btn.sec:hover{border-color:var(--pri)}
-.err{color:#f87171;font-size:13px;margin-top:10px;min-height:18px}
-.back{background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px;padding:6px 0;margin-bottom:12px}
+.btn.sec:hover:not(:disabled){border-color:var(--pri)}
+.err{color:var(--err);font-size:13px;margin-top:10px;min-height:18px}
+.back{background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px;padding:4px 0;margin-bottom:12px}
 .back:hover{color:var(--tx)}
 .steps{display:flex;flex-direction:column;gap:12px;margin-top:24px}
-.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;transition:.3s}
-.num{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card2);color:var(--mut)}
-.step .t{font-weight:600}.step .d{color:var(--mut);font-size:14px}
-.step .body{flex:1;min-width:0}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card2);color:var(--mut);font-size:14px}
+.step .t{font-weight:600}
+.step .d{color:var(--mut);font-size:14px}
+.step.body{flex:1;min-width:0}
 .step.wait{opacity:.55}
 .step.run{border-color:var(--pri);background:rgba(139,92,246,.1)}
 .step.run .num{background:var(--pri);color:#fff}
 .step.done{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.07)}
 .step.done .num{background:var(--ok);color:#fff}
-.bar{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:10px;display:none}
-.step.run .bar{display:block}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .3s}
-.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
 .clips{display:grid;gap:18px;margin-top:22px}
 .clip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
-.badge{background:rgba(139,92,246,.2);color:var(--pri2);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
-.tabs button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:9px;cursor:pointer;font-size:14px}
+.badge{background:rgba(139,92,246,.2);color:var(--pri2);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer}
 .tabs button.on{color:var(--tx);border-color:var(--pri);background:rgba(139,92,246,.15)}
-.phone{width:min(240px,70%);margin:0 auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;position:relative;border:1px solid var(--line)}
-.phone iframe{position:absolute;top:0;left:-108%;width:316%;height:100%;border:0}
-.meta{text-align:center;color:var(--mut);font-size:13px;margin:10px 0}
+.phone{width:min(240px,70%);margin:0 auto;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.meta{text-align:center;color:var(--mut);font-size:13px;margin:12px 0 0}
 .meta a{color:var(--pri2)}
-.cmd{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#c4b5fd;word-break:break-all;margin:10px 0}
-.small{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
-.small:hover{border-color:var(--pri)}.small.ok{border-color:var(--ok);color:var(--ok)}
-.sec-t{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+.cmd{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+.small{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;flex:none}
+.small:hover{border-color:var(--pri)}
+.small.ok{border-color:var(--ok);color:var(--ok)}
+.sec-t{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:13px;color:var(--mut);gap:8px}
 .box{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;word-break:break-word}
-.titl{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
-.titl .box{flex:1}
+.tit{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.tit .box{flex:1}
 .actions{display:grid;gap:10px;margin-top:22px}
 .hide{display:none!important}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:5}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card2);color:var(--tx);border:1px solid var(--pri);border-radius:12px;padding:10px 16px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
 .toast.show{opacity:1}
-dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);width:min(640px,92vw);padding:18px}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);width:min(640px,92vw);padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.7)}
-dialog textarea{width:100%;height:50vh;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,Menlo,monospace}
+dialog textarea{width:100%;height:50vh;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px;font:12px/1.5 ui-monospace,Menlo,monospace}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><div class="logo">✂️</div>ShortsMaker AI</div>
+  <div class="brand"><div class="logo">S</div>ShortsMaker AI</div>
 
   <section id="s1">
     <h1>Ubah video jadi Shorts</h1>
-    <p class="sub">Tempel link YouTube, tentukan topik, dan dapatkan klip vertikal plus paket SEO siap upload.</p>
+    <p class="sub">Tempel link YouTube, tentukan topik, dan dapatkan klip vertikal 9:16 (1080x1920) plus paket SEO siap pakai.</p>
     <div class="panel">
       <label for="url">Link Video YouTube</label>
       <input type="text" id="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+
       <label for="topic">Topik / Kata Kunci Utama</label>
-      <input type="text" id="topic" placeholder="mis. tips belajar investasi saham" autocomplete="off">
-      <label>Durasi Target</label>
+      <input type="text" id="topic" placeholder="Mis. tips belajar investasi saham" autocomplete="off">
+
+      <label for="angle">Sudut Pandang / Hook Tambahan (Opsional)</label>
+      <input type="text" id="angle" placeholder="Mis. fokus untuk pemula atau ringkasan 3 poin" autocomplete="off">
+
+      <label>Durasi Target per Klip</label>
       <div class="dur" id="dur">
         <button type="button" data-v="30">30d</button>
         <button type="button" data-v="45">45d</button>
         <button type="button" data-v="60" class="on">60d</button>
       </div>
+
       <div class="err" id="err"></div>
-      <button class="btn" id="go" type="button">Mulai Buat Shorts</button>
+      <button class="btn" id="go" type="button" style="width:100%;margin-top:8px;">Mulai Buat Shorts</button>
     </div>
   </section>
 
   <section id="s2" class="hide">
-    <button class="back" data-back type="button">← Kembali</button>
+    <button class="back" data-back="1" type="button">&larr; Kembali</button>
     <h2 id="ptitle">Memproses Video...</h2>
-    <p class="sub" id="psub" style="margin-bottom:0">Mohon tunggu sampai keajaiban terjadi.</p>
+    <p class="sub" id="psub" style="margin-bottom:8px;">Mohon tunggu sampai proses selesai.</p>
     <div class="steps" id="steps"></div>
   </section>
 
   <section id="s3" class="hide">
-    <button class="back" data-back type="button">← Kembali</button>
-    <h2>Klip Anda Siap 🎉</h2>
+    <button class="back" data-back="1" type="button">&larr; Kembali</button>
+    <h2>Klip Anda Siap</h2>
     <p class="sub" id="rsub"></p>
     <div class="actions">
       <button class="btn" id="copyAll" type="button" style="margin-top:0">Salin Semua Paket SEO</button>
@@ -112,148 +120,365 @@ dialog textarea{width:100%;height:50vh;background:var(--card2);color:var(--tx);b
     <div class="clips" id="clips"></div>
   </section>
 </div>
+
 <div class="toast" id="toast"></div>
-<dialog id="dlg"><p style="margin-top:0">Unduhan langsung tidak tersedia di sini. Salin teks berikut dan simpan sebagai <b>shortsmaker-seo.txt</b>.</p><textarea id="dta" readonly></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="dcopy" type="button" style="margin:0">Salin Teks</button><button class="btn sec" id="dclose" type="button">Tutup</button></div></dialog>
+<dialog id="dlg">
+  <p style="margin-top:0">Unduhan langsung tidak tersedia di sini. Salin teks berikut dan simpan sebagai <b>shortsmaker-seo.txt</b>:</p>
+  <textarea id="dta" readonly></textarea>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;">
+    <button class="small" id="dcopy" type="button">Salin</button>
+    <button class="small" id="dclose" type="button">Tutup</button>
+  </div>
+</dialog>
 
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-var dur=60,timers=[],data=null;
-var STEPS=[
- ["Membuat proyek Anda","Kami sedang menyiapkan semuanya untuk video Anda."],
- ["Menemukan momen terbaik","Kami sedang menganalisis video Anda untuk mengidentifikasi momen-momen terbaiknya."],
- ["Membuat hasil Anda","Kami mengubah momen-momen terbaik menjadi klip yang siap dibagikan."],
- ["Hasil siap untuk ditinjau","Klip Anda sudah siap. Pilih klip yang ingin Anda ekspor."]
-];
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function show(id){["s1","s2","s3"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
-function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1600)}
-function copy(text,btn){
-  function ok(){toast("Tersalin ✓");if(btn){var o=btn.textContent;btn.classList.add("ok");btn.textContent="Tersalin";setTimeout(function(){btn.classList.remove("ok");btn.textContent=o},1400)}}
-  function fb(){try{var a=document.createElement("textarea");a.value=text;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var r=document.execCommand("copy");document.body.removeChild(a);if(r)ok();else toast("Gagal menyalin")}catch(e){toast("Gagal menyalin")}}
-  try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
-}
-function vid(u){
-  var m=u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null
-}
-$("dur").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;dur=+b.dataset.v;[].forEach.call($("dur").children,function(x){x.classList.toggle("on",x===b)})});
-$("go").addEventListener("click",function(){
-  var u=$("url").value.trim(),t=$("topic").value.trim(),id=vid(u);
-  if(!id){$("err").textContent="Masukkan link YouTube yang valid.";return}
-  if(!t){$("err").textContent="Isi topik atau kata kunci utama.";return}
-  $("err").textContent="";data=build(id,t,dur);startProgress()
-});
-document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){clearT();show("s1")})});
-function clearT(){timers.forEach(clearTimeout);timers=[]}
+  const BACKEND_URL = "https://shortsmaker-backend-production.up.railway.app";
+  const $ = function(i){ return document.getElementById(i); };
+  let dur = 60, timers = [], data = null;
 
-function startProgress(){
-  clearT();show("s2");
-  $("ptitle").textContent="Memproses Video...";$("psub").textContent="Mohon tunggu sampai keajaiban terjadi.";
-  $("steps").innerHTML=STEPS.map(function(s,i){return '<div class="step wait" id="st'+i+'"><div class="num" id="n'+i+'">'+(i+1)+'</div><div class="body"><div class="t">'+s[0]+'</div><div class="d">'+s[1]+'</div><div class="bar"><i id="b'+i+'"></i></div></div></div>'}).join("");
-  var len=[1800,3200,3400,1500],i=0;
-  function run(){
-    if(i>=4){finish();return}
-    var el=$("st"+i),n=$("n"+i),b=$("b"+i),k=i,t0=Date.now();
-    el.className="step run";n.innerHTML='<div class="spin"></div>';
-    (function tick(){
-      var p=Math.min(100,(Date.now()-t0)/len[k]*100);b.style.width=p+"%";
-      if(p<100){timers.push(setTimeout(tick,80))}
-      else{el.className="step done";n.textContent="✓";i++;timers.push(setTimeout(run,250))}
-    })();
-  }
-  run();
-}
-function finish(){
-  $("ptitle").textContent="Selesai!";$("psub").textContent="Klip Anda sudah siap diekspor.";
-  timers.push(setTimeout(function(){render();show("s3")},1000));
-}
-
-function hashN(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-function cap(s){return s.replace(/\b\w/g,function(c){return c.toUpperCase()})}
-function build(id,topic,d){
-  var h=hashN(id),base=20+(h%90),gap=d+25+(h%40),T=cap(topic);
-  var words=topic.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,"").split(/\s+/).filter(Boolean);
-  var tagWord=function(w){return "#"+w.replace(/\s/g,"")};
-  var main=words.join("");
-  var hs=["#Shorts",tagWord(main||"viral"),"#"+(words[0]||"tips"),"#"+(words[0]||"belajar")+"Indonesia","#FYP"];
-  var uniq=[];hs.forEach(function(x){if(uniq.indexOf(x)<0)uniq.push(x)});
-  var hooks=[
-    ["Rahasia %T yang Jarang Diketahui!","3 Fakta %T yang Bikin Kamu Kaget","Cara Cepat Paham %T dalam %Ds"],
-    ["Kesalahan Fatal Soal %T (Jangan Ulangi!)","Ini Alasan %T Lagi Ramai Dibahas","%T Ternyata Semudah Ini?!"],
-    ["Tips %T Terbaik yang Wajib Kamu Coba","Dengar Ini Sebelum Mulai %T","Panduan Singkat %T untuk Pemula"]
+  const STEPS = [
+    ["Menyiapkan proyek", "Menghubungkan ke server backend ShortsMaker di Railway..."],
+    ["Mengunduh & memotong", "yt-dlp mengambil segmen video dan FFmpeg mengonversi ke 9:16 (1080x1920)..."],
+    ["Menyiapkan paket SEO", "Menyusun judul, deskripsi, hashtag, dan tautan unduhan MP4..."],
+    ["Selesai", "Klip vertikal 9:16 Anda siap diputar dan diunduh."]
   ];
-  var tags=[topic,topic+" indonesia","tips "+topic,"cara "+topic,"belajar "+topic,topic+" untuk pemula","shorts","youtube shorts","video pendek","edukasi","tips dan trik","viral"];
-  if(words.length>1)tags.splice(1,0,words[0]);else tags.push("fyp");
-  tags=tags.slice(0,12);var extra=["trending","indonesia"];while(tags.length<12)tags.push(extra.shift()||"konten"+tags.length);
-  var clips=[];
-  for(var c=0;c<3;c++){
-    var s=base+c*gap,e=s+d;
-    clips.push({n:c+1,start:s,end:e,
-      titles:hooks[c].map(function(x){return x.replace("%T",T).replace("%D",d)}),
-      desc:"Simak "+T.toLowerCase()+" dalam klip singkat "+d+" detik ini, dirangkum dari momen terbaik video aslinya. Cocok untuk kamu yang ingin cepat paham tanpa buang waktu. Tonton sampai habis, like, dan subscribe untuk tips "+topic+" lainnya setiap hari!",
-      hash:uniq.slice(0,5).join(" "),tags:tags.join(", "),
-      ff:'ffmpeg -ss '+s+' -to '+e+' -i video_sumber.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" -c:v libx264 -crf 18 -preset medium -c:a aac -b:a 192k -movflags +faststart shorts_klip'+(c+1)+'.mp4'});
+
+  function esc(s){
+    return String(s || "").replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
   }
-  return {id:id,topic:topic,dur:d,clips:clips,url:"https://www.youtube.com/watch?v="+id};
-}
-function fmt(s){var m=Math.floor(s/60),r=s%60;return m+":"+(r<10?"0":"")+r}
-function seoText(c){
-  return "=== KLIP "+c.n+" ("+fmt(c.start)+" - "+fmt(c.end)+") ===\nJUDUL:\n1. "+c.titles[0]+"\n2. "+c.titles[1]+"\n3. "+c.titles[2]+"\n\nDESKRIPSI:\n"+c.desc+"\n\nHASHTAG:\n"+c.hash+"\n\nTAG:\n"+c.tags+"\n";
-}
-function allText(){
-  var o="SHORTSMAKER AI - PAKET SEO & KONFIGURASI KLIP\nVideo: "+data.url+"\nTopik: "+data.topic+"\nDurasi target: "+data.dur+" detik\n\n";
-  data.clips.forEach(function(c){o+=seoText(c)+"\nFFMPEG (1080x1920):\n"+c.ff+"\n\n"});
-  return o;
-}
-function render(){
-  $("rsub").textContent="3 klip vertikal 9:16 dari video Anda, topik: "+data.topic+".";
-  var out="";
-  data.clips.forEach(function(c,i){
-    var emb="https://www.youtube.com/embed/"+data.id+"?start="+c.start+"&end="+c.end+"&rel=0&playsinline=1";
-    var watch=data.url+"&t="+c.start+"s";
-    out+='<div class="clip" data-i="'+i+'"><div class="chead"><b>Klip '+c.n+'</b><span class="badge">'+fmt(c.start)+' – '+fmt(c.end)+' · '+data.dur+'d</span></div>'
-    +'<div class="tabs"><button type="button" class="on" data-tab="v">Pratinjau 9:16</button><button type="button" data-tab="s">SEO Paket Lengkap</button></div>'
-    +'<div data-p="v"><div class="phone"><iframe src="'+esc(emb)+'" title="Klip '+c.n+'" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
-    +'<div class="meta">Tidak tampil? <a href="'+esc(watch)+'" target="_blank" rel="noopener">Buka di YouTube</a></div>'
-    +'<div class="sec-t"><span>Perintah FFmpeg (1080x1920)</span><button class="small" type="button" data-copy="ff">Salin</button></div><div class="cmd">'+esc(c.ff)+'</div></div>'
-    +'<div data-p="s" class="hide">'
-    +'<div class="sec-t"><span>3 Pilihan Judul Shorts</span></div>'
-    +c.titles.map(function(t,k){return '<div class="titl"><div class="box">'+esc(t)+'</div><button class="small" type="button" data-copy="t'+k+'">Copy</button></div>'}).join("")
-    +'<div class="sec-t"><span>Deskripsi Video</span><button class="small" type="button" data-copy="d">Copy</button></div><div class="box">'+esc(c.desc)+'</div>'
-    +'<div class="sec-t"><span>Hashtag</span><button class="small" type="button" data-copy="h">Copy</button></div><div class="box">'+esc(c.hash)+'</div>'
-    +'<div class="sec-t"><span>Tag YouTube (12 kata kunci)</span><button class="small" type="button" data-copy="g">Copy</button></div><div class="box">'+esc(c.tags)+'</div>'
-    +'<div class="sec-t"></div><button class="btn sec" type="button" data-copy="all" style="width:100%">Salin Paket SEO Klip '+c.n+'</button></div></div>';
+
+  function show(id){
+    ["s1","s2","s3"].forEach(function(s){
+      $(s).classList.toggle("hide", s !== id);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function toast(m){
+    const t = $("toast");
+    t.textContent = m;
+    t.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2500);
+  }
+
+  function copy(text, btn){
+    function ok(){
+      toast("Tersalin \u2713");
+      if(btn){
+        const o = btn.textContent;
+        btn.classList.add("ok");
+        btn.textContent = "Tersalin";
+        setTimeout(function(){
+          btn.classList.remove("ok");
+          btn.textContent = o;
+        }, 1400);
+      }
+    }
+    function fb(){
+      try{
+        const a = document.createElement("textarea");
+        a.value = text;
+        a.style.position = "fixed";
+        a.style.opacity = "0";
+        document.body.appendChild(a);
+        a.select();
+        document.execCommand("copy");
+        document.body.removeChild(a);
+        ok();
+      }catch(e){
+        toast("Gagal menyalin");
+      }
+    }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(ok, fb);
+      }else{
+        fb();
+      }
+    }catch(e){
+      fb();
+    }
+  }
+
+  function vid(u){
+    const m = String(u || "").match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  $("dur").addEventListener("click", function(e){
+    const b = e.target.closest("button");
+    if(!b) return;
+    dur = +b.dataset.v;
+    document.querySelectorAll("#dur button").forEach(function(x){
+      x.classList.toggle("on", x === b);
+    });
   });
-  $("clips").innerHTML=out;
-}
-$("clips").addEventListener("click",function(e){
-  var card=e.target.closest(".clip");if(!card)return;
-  var c=data.clips[+card.dataset.i],tab=e.target.closest("[data-tab]"),cp=e.target.closest("[data-copy]");
-  if(tab){
-    card.querySelectorAll("[data-tab]").forEach(function(b){b.classList.toggle("on",b===tab)});
-    card.querySelectorAll("[data-p]").forEach(function(p){p.classList.toggle("hide",p.dataset.p!==tab.dataset.tab)});
-    return;
+
+  function clearT(){
+    timers.forEach(function(t){ clearTimeout(t); });
+    timers = [];
   }
-  if(cp){
-    var k=cp.dataset.copy,txt={ff:c.ff,d:c.desc,h:c.hash,g:c.tags,all:seoText(c)}[k];
-    if(k[0]==="t"&&k.length===2)txt=c.titles[+k[1]];
-    copy(txt,cp);
+
+  function setStep(idx, state){
+    const el = $("st-" + idx);
+    if(!el) return;
+    el.className = "step " + state;
+    const num = el.querySelector(".num");
+    if(num){
+      if(state === "run") num.innerHTML = '<span class="spin"></span>';
+      else if(state === "done") num.textContent = "\u2713";
+      else num.textContent = String(idx + 1);
+    }
   }
-});
-$("copyAll").addEventListener("click",function(){copy(allText(),$("copyAll"))});
-$("dl").addEventListener("click",function(){
-  var txt=allText();
-  function fallback(){$("dta").value=txt;try{$("dlg").showModal()}catch(e){$("dlg").setAttribute("open","")}}
-  try{
-    if(!window.claude||!claude.use){fallback();return}
-    claude.use("downloads").then(function(d){
-      if(!d){fallback();return}
-      d.save({filename:"shortsmaker-seo.txt",data:new Blob([txt],{type:"text/plain"})}).then(function(){toast("File disimpan ✓")},function(){fallback()});
-    },fallback);
-  }catch(e){fallback()}
-});
-$("dcopy").addEventListener("click",function(){copy($("dta").value,$("dcopy"))});
-$("dclose").addEventListener("click",function(){$("dlg").close()});
+
+  function startProgress(){
+    clearT();
+    show("s2");
+    $("ptitle").textContent = "Memproses Video...";
+    $("psub").textContent = "Mohon tunggu, server sedang mengunduh dan merender klip 9:16.";
+    $("steps").innerHTML = STEPS.map(function(s, i){
+      return '<div class="step wait" id="st-' + i + '"><div class="num">' + (i + 1) + '</div><div class="body"><div class="t">' + esc(s[0]) + '</div><div class="d">' + esc(s[1]) + '</div></div></div>';
+    }).join("");
+    setStep(0, "run");
+    timers.push(setTimeout(function(){ setStep(0, "done"); setStep(1, "run"); }, 1200));
+    timers.push(setTimeout(function(){ setStep(2, "run"); }, 3500));
+  }
+
+  function fmt(sec){
+    sec = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function buildMeta(id, topic, angle, targetDur, clipIndex, startSec, endSec, videoUrl, downloadUrl){
+    const extra = angle ? " (" + angle + ")" : "";
+    const hooks = [
+      "Rahasia " + topic + extra + " yang Jarang Diketahui!",
+      "Fakta " + topic + " yang Bikin Kaget!",
+      "Cara Cepat Paham " + topic + " dalam " + targetDur + "d!"
+    ];
+    const desc = "Simak " + topic.toLowerCase() + extra + " dalam klip singkat " + targetDur + " detik ini (" + fmt(startSec) + " - " + fmt(endSec) + ").";
+    const tags = ["#shorts", "#youtube", "#reels", "#" + topic.replace(/[^a-zA-Z0-9]/g, "").toLowerCase()].filter(Boolean).join(" ");
+    const ff = 'ffmpeg -ss ' + startSec + ' -to ' + endSec + ' -i video_sumber.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" -c:v libx264 -crf 18 -preset fast output_' + clipIndex + '.mp4';
+    return {
+      n: clipIndex,
+      start: startSec,
+      end: endSec,
+      titles: hooks,
+      desc: desc,
+      hash: tags,
+      tags: tags,
+      ff: ff,
+      downloadUrl: downloadUrl,
+      videoUrl: videoUrl,
+      ytUrl: "https://www.youtube.com/watch?v=" + id
+    };
+  }
+
+  async function renderClip(videoUrl, startSec, endSec){
+    const res = await fetch(BACKEND_URL + "/render-clip", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        video_url: videoUrl,
+        start_sec: startSec,
+        end_sec: endSec
+      })
+    });
+    const json = await res.json().catch(function(){ return {}; });
+    if(!res.ok){
+      throw new Error(json.detail || json.error || ("Gagal memproses klip (HTTP " + res.status + ")"));
+    }
+    const rawDl = json.download_url || json.url || json.file_url || "";
+    const fullDl = /^https?:\/\//i.test(rawDl)
+      ? rawDl
+      : BACKEND_URL + (rawDl.startsWith("/") ? rawDl : "/" + rawDl);
+    return {
+      downloadUrl: fullDl,
+      startSec: typeof json.start_sec === "number" ? json.start_sec : startSec,
+      endSec: typeof json.end_sec === "number" ? json.end_sec : endSec
+    };
+  }
+
+  $("go").addEventListener("click", async function(){
+    const u = $("url").value.trim();
+    const t = $("topic").value.trim();
+    const a = $("angle").value.trim();
+    const id = vid(u);
+    $("err").textContent = "";
+
+    if(!id){
+      $("err").textContent = "Masukkan link YouTube yang valid.";
+      return;
+    }
+    if(!t){
+      $("err").textContent = "Isi topik atau kata kunci utama.";
+      return;
+    }
+
+    const btn = $("go");
+    btn.disabled = true;
+    startProgress();
+
+    try{
+      const segments = [
+        [0, dur],
+        [dur, dur * 2],
+        [dur * 2, dur * 3]
+      ];
+      const clips = [];
+      for(let i = 0; i < segments.length; i++){
+        const [sSec, eSec] = segments[i];
+        const rendered = await renderClip(u, sSec, eSec);
+        clips.push(buildMeta(id, t, a, dur, i + 1, rendered.startSec, rendered.endSec, u, rendered.downloadUrl));
+      }
+
+      clearT();
+      [0, 1, 2, 3].forEach(function(idx){ setStep(idx, "done"); });
+
+      data = {
+        id: id,
+        topic: t,
+        angle: a,
+        dur: dur,
+        url: u,
+        clips: clips
+      };
+
+      render();
+      show("s3");
+    }catch(err){
+      clearT();
+      show("s1");
+      $("err").textContent = err && err.message ? err.message : "Terjadi kesalahan saat menghubungi backend.";
+    }finally{
+      btn.disabled = false;
+    }
+  });
+
+  document.querySelectorAll("[data-back]").forEach(function(b){
+    b.addEventListener("click", function(){
+      clearT();
+      show("s1");
+    });
+  });
+
+  function clipText(c){
+    return "=== KLIP #" + c.n + " (" + fmt(c.start) + " - " + fmt(c.end) + ") ===\n" +
+      "JUDUL:\n- " + c.titles.join("\n- ") + "\n\n" +
+      "DESKRIPSI:\n" + c.desc + "\n\n" +
+      "HASHTAG:\n" + c.hash + "\n\n" +
+      "UNDUH MP4:\n" + c.downloadUrl + "\n";
+  }
+
+  function allText(){
+    let o = "SHORTSMAKER AI - PAKET SEO & KLIPLINK\nVideo: " + data.url + "\nTopik: " + data.topic + "\nDurasi target: " + data.dur + "d\n\n";
+    data.clips.forEach(function(c){
+      o += clipText(c) + "\nFFMPEG (1080x1920):\n" + c.ff + "\n\n";
+    });
+    return o;
+  }
+
+  function render(){
+    $("rsub").textContent = data.clips.length + " klip vertikal 9:16 dari video Anda, topik: " + data.topic + ".";
+    let out = "";
+    data.clips.forEach(function(c, idx){
+      out += '<div class="clip" data-i="' + idx + '">' +
+        '<div class="chead"><b>Klip #' + c.n + '</b><span class="badge">' + fmt(c.start) + ' - ' + fmt(c.end) + '</span></div>' +
+        '<div class="tabs">' +
+          '<button type="button" class="on" data-tab="v">Pratinjau 9:16</button>' +
+          '<button type="button" data-tab="p">Paket SEO</button>' +
+        '</div>' +
+        '<div data-p="v">' +
+          '<div class="phone"><video src="' + esc(c.downloadUrl) + '" controls playsinline preload="metadata"></video></div>' +
+          '<div class="meta" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<a href="' + esc(c.downloadUrl) + '" download="shorts_clip_' + c.n + '.mp4" class="btn" style="text-decoration:none;padding:10px 14px;font-size:13px;">Unduh MP4 (9:16)</a>' +
+            '<a href="' + esc(c.ytUrl) + '" target="_blank" rel="noopener">Buka di YouTube</a>' +
+          '</div>' +
+        '</div>' +
+        '<div data-p="p" class="hide">' +
+          '<div class="sec-t"><span>Pilihan Judul Shorts</span></div>' +
+          c.titles.map(function(ti, k){
+            return '<div class="box"><div class="tit"><span class="t">' + esc(ti) + '</span><button class="small" type="button" data-copy="' + k + '">Salin</button></div></div>';
+          }).join("") +
+          '<div class="sec-t"><span>Deskripsi Video</span><button class="small" type="button" data-copy="d">Salin</button></div>' +
+          '<div class="box">' + esc(c.desc) + '</div>' +
+          '<div class="sec-t"><span>Hashtag</span><button class="small" type="button" data-copy="h">Salin</button></div>' +
+          '<div class="box">' + esc(c.hash) + '</div>' +
+          '<div class="sec-t"><span>Perintah FFmpeg (1080x1920)</span><button class="small" type="button" data-copy="f">Salin</button></div>' +
+          '<div class="cmd">' + esc(c.ff) + '</div>' +
+          '<button class="btn sec" type="button" data-copy="all" style="width:100%;margin-top:14px;">Salin Paket SEO Klip #' + c.n + '</button>' +
+        '</div>' +
+      '</div>';
+    });
+    $("clips").innerHTML = out;
+  }
+
+  $("clips").addEventListener("click", function(e){
+    const card = e.target.closest(".clip");
+    if(!card || !data) return;
+    const c = data.clips[+card.dataset.i];
+    const tab = e.target.closest("[data-tab]");
+    const cp = e.target.closest("[data-copy]");
+
+    if(tab){
+      card.querySelectorAll("[data-tab]").forEach(function(b){
+        b.classList.toggle("on", b === tab);
+      });
+      card.querySelectorAll("[data-p]").forEach(function(p){
+        p.classList.toggle("hide", p.dataset.p !== tab.dataset.tab);
+      });
+      return;
+    }
+
+    if(cp){
+      const k = cp.dataset.copy;
+      const map = { d: c.desc, h: c.hash, f: c.ff, all: clipText(c) };
+      const txt = (/^\d+$/.test(k)) ? c.titles[+k] : (map[k] || "");
+      copy(txt, cp);
+    }
+  });
+
+  $("copyAll").addEventListener("click", function(){
+    if(!data) return;
+    copy(allText(), $("copyAll"));
+  });
+
+  $("dl").addEventListener("click", function(){
+    if(!data) return;
+    const txt = allText();
+    function fallback(){
+      $("dta").value = txt;
+      try{ $("dlg").showModal(); }catch(e){ $("dlg").setAttribute("open", ""); }
+    }
+    try{
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "shortsmaker-seo.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      toast("File .txt diunduh");
+    }catch(e){
+      fallback();
+    }
+  });
+
+  $("dcopy").addEventListener("click", function(){
+    copy($("dta").value, $("dcopy"));
+  });
+
+  $("dclose").addEventListener("click", function(){
+    try{ $("dlg").close(); }catch(e){ $("dlg").removeAttribute("open"); }
+  });
 })();
 </script>
 </body>
